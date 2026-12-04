@@ -1,0 +1,119 @@
+{
+  "scenario": "early-printed claim slip on a no-in-person old order",
+  "setup": {
+    "corner": "BOOKCORNER-A",
+    "order": "OLD-ORDER-1",
+    "serial": "TEST-SHEET-1",
+    "cell": "C1",
+    "order_in_person": false,
+    "action_under_test": "ReleaseService.sign_claim (existing 暂签入口)",
+    "counter_arrival_or_delivery_action": false
+  },
+  "moment_after_provisional_sign": {
+    "sign_claim_outcome": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "in_person": false,
+      "delivered": true
+    },
+    "question_1_actually_delivered": true,
+    "who_received": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "delivered_at": "2026-12-04T09:49:15+00:00",
+      "delivered": true
+    },
+    "question_3_ledger_count": 1,
+    "ledger_entries": [
+      {
+        "ticket_id": "T-0001",
+        "recipient": "BOOKCORNER-A",
+        "sheets": [
+          "TEST-SHEET-1"
+        ],
+        "cell_ids": [
+          "C1"
+        ],
+        "delivered_at": "2026-12-04T09:49:15+00:00",
+        "signature": {
+          "TEST-SHEET-1": 3
+        }
+      }
+    ],
+    "cell_snapshot": {
+      "cell_id": "C1",
+      "owner": null,
+      "sheet_serial": null,
+      "locked": true,
+      "signed_to": null
+    },
+    "sheet_status": "delivered",
+    "free_cells": [
+      "C1"
+    ],
+    "question_2_cell_reusable": true,
+    "ticket_snapshot": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "signature": {
+        "TEST-SHEET-1": 3
+      },
+      "created_at": "2026-12-04T09:49:15+00:00",
+      "valid": true,
+      "delivered": true,
+      "delivered_at": "2026-12-04T09:49:15+00:00"
+    },
+    "reuse_attempt_second_sign": {
+      "blocked": true,
+      "ok": false,
+      "error": "NotComplete: job OLD-ORDER-1: no live sheet for page 1"
+    },
+    "question_2_reuse_blocked_by_live_slip": true
+  },
+  "explicit_delivery_phase": {
+    "note": "sign_claim had already auto-delivered on the old code",
+    "deliver_again": {
+      "ok": false,
+      "error": "AlreadyDelivered: T-0001 already delivered"
+    },
+    "ledger_count_after_explicit_delivery": 1,
+    "cell_after_delivery": {
+      "cell_id": "C1",
+      "owner": null,
+      "sheet_serial": null,
+      "locked": true,
+      "signed_to": null
+    },
+    "cell_reusable_after_delivery": true,
+    "who_received": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "delivered_at": "2026-12-04T09:49:15+00:00",
+      "delivered": true
+    }
+  }
+}
