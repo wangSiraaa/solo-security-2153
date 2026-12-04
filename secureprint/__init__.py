@@ -22,6 +22,29 @@ from .errors import (
 )
 from .store import CustodyStore
 from .service import ReleaseService, ReleaseOutcome
+from .clock import ScriptedClock
+from .funding import (
+    AccountingWindow,
+    FundingAgreement,
+    FundingApplication,
+    FundingCategory,
+    FundingError,
+    HandoverReceipt,
+    ArrearRecord,
+    BookingRecord,
+    CounterQuota,
+    ReceiptLine,
+    ReceiptStatus,
+    ArrearReason,
+    PaidSerialReuse,
+)
+from .counter import CounterDesk
+from .funding_scenarios import (
+    NetworkGate,
+    run_offline_replay,
+    run_category_matrix,
+    run_full_story,
+)
 
 __all__ = [
     "Side", "FaceMark", "Sheet", "Job", "CustodyRecord", "BoxCell",
@@ -32,4 +55,10 @@ __all__ = [
     "SameCellConflict", "ForeignContent", "UnsafeLocation", "NotComplete",
     "RecipientAbsent", "ReceiptInvalid", "AlreadyDelivered", "NoCommitment",
     "NoFreeCell", "CustodyStore", "ReleaseService", "ReleaseOutcome",
+    "ScriptedClock",
+    "AccountingWindow", "FundingAgreement", "FundingApplication",
+    "FundingCategory", "FundingError", "HandoverReceipt", "ArrearRecord",
+    "BookingRecord", "CounterQuota", "ReceiptLine", "ReceiptStatus",
+    "ArrearReason", "PaidSerialReuse", "CounterDesk", "NetworkGate",
+    "run_offline_replay", "run_category_matrix", "run_full_story",
 ]

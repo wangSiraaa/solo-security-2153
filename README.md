@@ -91,23 +91,46 @@
 ## 运行
 
 ```bash
-python3 -m unittest discover -s tests -v   # 全部测试
+python3 -m unittest discover -s tests -v   # 全部测试（兼容练习 29 + 资助台联调 22）
 python3 -m secureprint.demo                # 两个场景的可读演示
+
+# 阶段一探针：提前打出的暂签领条此刻怎么回答（三问 + 契约 --check）
+python3 scripts/probe_early_slip.py --check
+
+# 可重放资助验证：默认题面叙事（2 书角 × 1 份 × 池余 1 份，会计口统一结算）
+python3 scripts/verify_funding.py --story --check
+# 录入新的书角、件数、资助额，观察实际结果
+python3 scripts/verify_funding.py --corners 3 --pieces 2 --funding 10 --mode both
+python3 scripts/verify_funding.py --corners 晨光书角,桥边书角,社区书屋 \
+    --pieces 1,2,1 --funding 5 --mode central --check
+
+bash scripts/run_all_checks.sh            # 一键：全部测试 + 探针 + 全故事 + 参数化冒烟
 ```
 
-仅用标准库（`sqlite3` 持久化、`unittest` 测试）。
+仅用标准库（`sqlite3` 持久化、`unittest` 测试）。验证脚本为确定性仿真时钟，
+同一组输入多次运行结果一致；结果单写到 `reports/settlement_result.md`
+（+ `.json`），类别矩阵与断网全故事写到 `reports/story_result.md`。
 
 ## 模块
 
 | 文件 | 职责 |
 |------|------|
 | `secureprint/models.py` | 实纸、面标记、回执、箱格、工单、领条、台账、审计 |
-| `secureprint/service.py` | 还原、签认、交付、失效、隔离、持久化 |
+| `secureprint/service.py` | 还原、签认、**暂签/交货分离**、失效、隔离、持久化 |
 | `secureprint/planner.py` | 一个空格下的先后顺序模拟与建议 |
 | `secureprint/scenarios.py` | 构造题述初始状态；两次到场变化 |
 | `secureprint/store.py` | sqlite 原子快照（重启后按件号可查） |
 | `secureprint/demo.py` | 可读演示 |
-| `tests/test_release.py` | 端到端测试 |
+| `secureprint/clock.py` | 可推进的 `ScriptedClock`（验证脚本可重放） |
+| `secureprint/funding.py` | 资助约定/申请、收货票、入账与欠结、会计窗口、幂等与防重复用款、隐私查询 |
+| `secureprint/counter.py` | `CounterDesk`：柜台封装发件服务，暂签→柜员确认交货→封收货票/回单册 |
+| `secureprint/funding_scenarios.py` | 类别矩阵三情形 + 断网两柜联调（central/prealloc）编排与自检 |
+| `scripts/probe_early_slip.py` | 阶段一三问探针（修复前后行为对照，`--check` 契约） |
+| `scripts/verify_funding.py` | 可重放验证脚本（录入书角/件数/资助额，出结果单） |
+| `scripts/run_all_checks.sh` | 一键回归 |
+| `tests/test_release.py` | 兼容练习端到端测试（原 23 个） |
+| `tests/test_provisional_sign.py` | 阶段一暂签≠交货契约回归（6 个） |
+| `tests/test_funding.py` | 资助台联调（22 个） |
 
 ## 重启后按件号查“谁实际收到了什么”
 
@@ -119,4 +142,132 @@ python3 -m secureprint.demo                # 两个场景的可读演示
 svc = ReleaseService.reopen(CustodyStore("custody.db"))
 svc.who_received("T-0001")
 # {'ticket_id': 'T-0001', 'recipient': '甲', 'sheets': [...], 'delivered': True, ...}
+```
+
+---
+
+# 公益印件资助结算（阶段一 → 阶段三）
+
+社区制作室把自愿领取的练习纸交给合作图书角。公益印件允许图书角派**当天任一
+柜员**提货，资助方只负担**确实出柜**的纸张。上面的保密发件服务提供了底层
+“一张实纸只能交一次、格子交货后才重用、台账只记真交付”的不变量；本章在其上
+加一层资助结算。
+
+## 阶段一：签领条提前打出，纸款什么时候才算用掉？
+
+**答案：暂签那一刻不用，只有明确交货（柜员收货确认 → `deliver` 写台账）才用。**
+
+题面构造：一张标为“无须本人到柜”的旧单（`in_person=False`）+ 一张两面已确定、
+仍在格内的试纸，调用现有暂签入口 `sign_claim` 且无到柜动作。对**原提交**
+`e4f9c8a` 在临时工作树 `/tmp/sp-stage-a`（分支 `stage-a/early-sign-fix`）运行
+`scripts/probe_early_slip.py`，记录到原代码的错误回答：
+
+| 三问 | 原代码（修复前） | 修复后 |
+|------|------------------|--------|
+| 是否实际交付 | `delivered=True`（暂签竟自动 `_hand_over`） | **否**，`who_received.delivered=False` |
+| 格子能否重用 | 立即清空、`free_cells()` 含该格（错误） | **不能**：纸仍在格、活暂签租约在身，二次暂签 `SameCellConflict` |
+| 台账条数 | 1（错误） | **0** |
+
+根因是 `_sign` 里 `if not rec.must_collect_in_person or present: self._hand_over(...)`
+让 `in_person=False` 旧单的暂签自动交货。修复（提交 `43d8cdc`，已 `--no-ff`
+合回本仓交收分支 `settlement`，合并 `2059afe`）把两个事件彻底分开：
+
+- `sign_claim` 永远只暂签（预占实纸/格位，`delivered=False`）；
+- 交货只经 `deliver(ticket_id, present=..., received_by=..., shift=...)`
+  或 `prepare_release(..., present=True)`；
+- `in_person` 只决定交货时是否要求本人在场；书角旧单下，当天任一柜员的
+  收货确认就是明确交货动作。修复记录见 `reports/stage_a_early_slip.md`
+  与 `reports/stage_a_probe_{original,fixed}.json`。
+
+## 制版柜收货票（`secureprint/counter.py` + `funding.py`）
+
+`CounterDesk` 为每个柜台/书角持有一个真实 `ReleaseService`：
+
+```
+open_order(in_person=False) → 放两面确定的试纸入格
+  → sign_provisional()                 # 暂签：提前打条，不封收货票、不写台账
+  → confirm_handover(teller_id, shift) # 柜员收货确认 = 真出柜
+       → svc.deliver(..., received_by, shift)
+       → HandoverReceipt（封：实交流水号、各自资助类别、件数、手交班次/时间）
+       → 可选 JSONL 回单册（断网持久化）
+```
+
+计数铁律（均有测试）：
+
+- **暂签**不产生 `HandoverReceipt`，会计窗口看不到、份数为 0；
+- **重复阅读同一张票**只增加 `read_count`；重复 `settle_receipt` 返回
+  `duplicate=True` 的同一结果，不新增入账/欠结、不扣余额；
+- **作废前没交出的纸**（卡纸/隔离/处置）使暂签失效、交货被拒，不产生票、不贡献份数；
+- 每张实纸的序列号在会计窗口的 `_charged_serials` 中至多被一笔实付占用；
+  已实付的票不能收回给另一笔用（跨票复用同序列号抛 `PaidSerialReuse`）。
+
+## 会计窗口（`secureprint/funding.py`）
+
+`AccountingWindow` 持有自己的：
+
+- **活动约定** `FundingAgreement`：资助方、覆盖的资助类别（可 `withdraw_category`
+  撤类 / `deactivate` 停用）、**尚可支用余额** `balance` 与资助额 `budget`、
+  **可入账时段** `bookable_from/to`；
+- **资助申请** `FundingApplication`：多行 `ApplicationLine(order_id, category, pieces)`，
+  一笔申请可含不同类别、各自成单；申请本身不扣额度；
+- 结算产物：`BookingRecord`（真实入账/实付）与 `ArrearRecord`（欠结/待结，
+  带原因：余额不足 / 类别撤掉 / 约定停用 / 不在时段 / 无约定 / 预拨用尽）。
+
+结算按 `(handed_at, seq)` 排序、**先交先结**，逐行匹配申请行→约定类别→时段→余额。
+入账即扣余额；之后另一件申请通过 `agreement_usage` / `application_usage`
+看得见已用额度（矩阵情形一：两单入账后新申请看到已用 2 份、余额 8）。
+
+**资助查询隐私**：`HandoverReceipt.funding_view()` 与
+`AccountingWindow.funder_query()` 只给类别/件数/金额/状态/时间，
+**不含正文、不含实纸流水号、不含提货柜员**（柜员号只留在交收侧收货票与
+台账 `received_by/shift` 中；测试扫描查询 JSON 断言不泄漏）。
+
+## 类别矩阵（`run_category_matrix`，报告 `reports/story_result.md`）
+
+一笔申请 `APP-CAT-MATRIX` 标明 `CAT-A`（ORD-A）与 `CAT-B`（ORD-B）两张不同类别、
+各自成单的试纸：
+
+| 情形 | 实际交付 | 可入账 | 欠结 | 关键变化 |
+|------|---------|--------|------|----------|
+| 一：两单都实交 | 2 | **2**（A、B 均 `booked`） | 0 | 新申请可见已用 2 份、余额 8 |
+| 二：申请不变，只做 A 一次出柜（B 仅暂签） | 1 | **1** | 0 | 按真正交出数目结算；B 的提前暂签不计数 |
+| 三：用原两单收货票复现，约定撤掉 CAT-B | 2 | **1**（仅 A） | 1（B=`category_withdrawn`） | 交付数不变，可入账份数 2→1 |
+
+## 断网半班联调（`run_offline_replay`，结果单 `reports/settlement_result.md`）
+
+联通时纸款池只余 **1 份**（约定预算 1 元、单价 1 元/份）。08:30 断网半班，
+两处柜台（晨光书角 C01、桥边书角 C02）各有一笔合资助条件的实交：
+
+| 柜台 | 手交时间 | 回单 | 恢复联通后续办（10:00:10） | 付款状态 |
+|------|----------|------|----------------------------|----------|
+| 晨光书角 C01 | 09:05 | RCP-C01-0001 | 先交先结，用掉池内最后 1 份 | ✅ 已实付/已入账（BK-00001） |
+| 桥边书角 C02 | 09:20 | RCP-C02-0001 | 余额 0 | ⛔ 待结/欠结（AR，`insufficient_balance`） |
+
+合计：实际出柜 2 份；**用款合计 1 份 / 1.00 元**；待结 1 份；池余额 0。
+断网期间两柜都能接单/交货/开回单，会计窗口在重连前记录数为 0；重连后凭回单续办。
+重复续办全部 `duplicate`、余额不变；伪造复用已付序列号被 `PaidSerialReuse` 拦截；
+资助查询无柜员/正文泄漏（报告 `checks` 全绿）。
+
+两种断网结算模式都实现并可参数化：
+
+- `--mode central`（会计口统一结算）：柜台只开离线回单，重连后会计口统一竞争余额；
+- `--mode prealloc`（柜面预拨额度）：联通时会计口按柜预拨并从约定余额预留
+  （`CounterQuota`），断网时柜台在预拨额内本地承诺（`prealloc_committed`），
+  重连后 `reconcile_batch` 只登记入账、不再二次扣款。资助额 2、两柜各 1 份时
+  两柜断网均可承诺、恢复后均实付；资助额 1 时按柜台顺序仅 C01 拿到预拨，
+  C02 回单回落共享池仍为欠结。
+
+## Git 工作树与可重放验证
+
+- 原提交 `e4f9c8a` 放入临时工作树 `/tmp/sp-stage-a`（分支
+  `stage-a/early-sign-fix`）完成诊断与修复；
+- 修复**单独** `--no-ff` 合回本机交收分支 `settlement`；资助结算在该分支上接续；
+- 最终拿交收版本另起干净工作树 `/tmp/sp-settlement-clean`（detached 于
+  `settlement`  tip）跑兼容练习与资助台联调，日志在 `reports/verification_clean_*.log`；
+- 库内保留 `scripts/verify_funding.py`：可录入**新的书角数量/名称、每角件数、
+  资助额、单价、结算模式**，输出结果单与 JSON，并以 `--check` 校验全部不变量。
+
+```bash
+# 任意新参数观察实际结果（示例：3 个新书角、每角 2 份、资助 10 元、两种模式）
+python3 scripts/verify_funding.py --corners 3 --pieces 2 --funding 10 --mode both --check
 ```

@@ -1,0 +1,1313 @@
+{
+  "command": "python3 scripts/verify_funding.py --corners 晨光书角,桥边书角 --pieces 1 --funding 1 --price 1 --mode central --story --check",
+  "offline_runs": [
+    {
+      "kind": "offline_replay",
+      "mode": "central",
+      "generated_for": "verify_funding.py",
+      "inputs": {
+        "corners": [
+          {
+            "id": "C01",
+            "name": "晨光书角",
+            "pieces": 1
+          },
+          {
+            "id": "C02",
+            "name": "桥边书角",
+            "pieces": 1
+          }
+        ],
+        "funding": 1.0,
+        "price": 1.0,
+        "category": {
+          "code": "CAT-PRACTICE",
+          "name": "公益练习纸"
+        }
+      },
+      "network": {
+        "gate_events": [
+          {
+            "at": "2026-12-04T08:30:00+00:00",
+            "event": "network.disconnected"
+          },
+          {
+            "at": "2026-12-04T10:00:00+00:00",
+            "event": "network.connected"
+          }
+        ],
+        "outage_start": "2026-12-04T08:30:00+00:00",
+        "reconnect_at": "2026-12-04T10:00:00+00:00",
+        "connected_during_all_hand_overs": false
+      },
+      "timeline": [
+        {
+          "at": "2026-12-04T08:00:00+00:00",
+          "event": "shift.start / 联通，纸款池余 1 元（单价 1 元/份）"
+        },
+        {
+          "at": "2026-12-04T08:30:00+00:00",
+          "event": "网络中断半班；两柜转为离线接单/开回单"
+        },
+        {
+          "at": "2026-12-04T08:35:00+00:00",
+          "event": "晨光书角(C01) 断网接单 ORD-C01：1 份试纸入格"
+        },
+        {
+          "at": "2026-12-04T09:02:00+00:00",
+          "event": "晨光书角(C01) 暂签 T-0001（提前打条，delivered=False，台账=0）"
+        },
+        {
+          "at": "2026-12-04T09:05:00+00:00",
+          "event": "晨光书角(C01) 柜员 T-C01 收货确认、实交 1 份 -> 回单 RCP-C01-0001（pending）"
+        },
+        {
+          "at": "2026-12-04T08:40:00+00:00",
+          "event": "桥边书角(C02) 断网接单 ORD-C02：1 份试纸入格"
+        },
+        {
+          "at": "2026-12-04T09:17:00+00:00",
+          "event": "桥边书角(C02) 暂签 T-0001（提前打条，delivered=False，台账=0）"
+        },
+        {
+          "at": "2026-12-04T09:20:00+00:00",
+          "event": "桥边书角(C02) 柜员 T-C02 收货确认、实交 1 份 -> 回单 RCP-C02-0001（pending）"
+        },
+        {
+          "at": "2026-12-04T10:00:00+00:00",
+          "event": "恢复联通；凭回单续办结算"
+        },
+        {
+          "at": "2026-12-04T10:00:10+00:00",
+          "event": "会计口完成 2 张回单续办（mode=central）"
+        }
+      ],
+      "agreement": {
+        "agreement_id": "AGR-PUBLIC-WELFARE",
+        "funder": "公益印件资助方",
+        "active": true,
+        "budget": 1.0,
+        "balance": 0.0,
+        "used_amount": 1.0,
+        "booked_pieces": 1,
+        "booked_amount": 1.0,
+        "categories": [
+          {
+            "code": "CAT-PRACTICE",
+            "name": "公益练习纸",
+            "unit_price": 1.0
+          }
+        ],
+        "withdrawn_categories": [],
+        "bookable_from": "2026-12-04T08:00:00+00:00",
+        "bookable_to": "2026-12-04T18:00:00+00:00"
+      },
+      "allocations": [],
+      "quota_states": [],
+      "rows": [
+        {
+          "corner_id": "C01",
+          "corner_name": "晨光书角",
+          "order_id": "ORD-C01",
+          "receipt_id": "RCP-C01-0001",
+          "custody_ticket_id": "T-0001",
+          "category": "CAT-PRACTICE",
+          "pieces": 1,
+          "amount": 1.0,
+          "handed_at": "2026-12-04T09:05:00+00:00",
+          "shift": "断网半班",
+          "teller_id_internal": "T-C01",
+          "offline": true,
+          "offline_status": "pending",
+          "receipt_status": "booked",
+          "settlement_status": "booked",
+          "status_label": "已实付·已入账",
+          "settled_at": "2026-12-04T10:00:10+00:00",
+          "booking_id": "BK-00001",
+          "paid_at": "2026-12-04T10:00:10+00:00",
+          "funded_by": "agreement_balance",
+          "arrear_id": null,
+          "arrear_reason": null,
+          "arrear_detail": null
+        },
+        {
+          "corner_id": "C02",
+          "corner_name": "桥边书角",
+          "order_id": "ORD-C02",
+          "receipt_id": "RCP-C02-0001",
+          "custody_ticket_id": "T-0001",
+          "category": "CAT-PRACTICE",
+          "pieces": 1,
+          "amount": 1.0,
+          "handed_at": "2026-12-04T09:20:00+00:00",
+          "shift": "断网半班",
+          "teller_id_internal": "T-C02",
+          "offline": true,
+          "offline_status": "pending",
+          "receipt_status": "arrears",
+          "settlement_status": "arrears",
+          "status_label": "待结·欠结",
+          "settled_at": "2026-12-04T10:00:10+00:00",
+          "booking_id": null,
+          "paid_at": null,
+          "funded_by": null,
+          "arrear_id": "AR-00001",
+          "arrear_reason": "insufficient_balance",
+          "arrear_detail": "agreement AGR-PUBLIC-WELFARE balance 0.0 < 1.0 (category CAT-PRACTICE price 1.0)"
+        }
+      ],
+      "totals": {
+        "delivered_pieces": 2,
+        "delivered_amount": 2.0,
+        "booked_pieces": 1,
+        "booked_amount": 1.0,
+        "arrear_pieces": 1,
+        "arrear_amount": 1.0,
+        "agreement_balance_after": 0.0,
+        "agreement_used_amount": 1.0,
+        "quota_used_amount": 0.0,
+        "receipt_count": 2,
+        "read_counts": [
+          1,
+          1
+        ]
+      },
+      "checks": {
+        "outage_had_zero_accounting_records": true,
+        "idempotent_rerun_no_new_records": true,
+        "repeated_reads_only_bump_read_count": true,
+        "paid_serial_unique_across_bookings": true,
+        "paid_ticket_clawback_rejected": true,
+        "clawback_error": "serial ORD-C01-S1 was already paid under receipt RCP-C01-0001; paid tickets cannot be clawed back and reused for RCP-FORGED-CLAWBACK",
+        "privacy_no_teller_in_funding_query": true,
+        "privacy_no_sheet_serial_in_funding_query": true
+      },
+      "funder_query": {
+        "agreements": [
+          {
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "funder": "公益印件资助方",
+            "active": true,
+            "budget": 1.0,
+            "balance": 0.0,
+            "used_amount": 1.0,
+            "booked_pieces": 1,
+            "booked_amount": 1.0,
+            "categories": [
+              {
+                "code": "CAT-PRACTICE",
+                "name": "公益练习纸",
+                "unit_price": 1.0
+              }
+            ],
+            "withdrawn_categories": [],
+            "bookable_from": "2026-12-04T08:00:00+00:00",
+            "bookable_to": "2026-12-04T18:00:00+00:00"
+          }
+        ],
+        "bookings": [
+          {
+            "booking_id": "BK-00001",
+            "receipt_id": "RCP-C01-0001",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "application_id": "APP-OFFLINE",
+            "corner_id": "C01",
+            "order_id": "ORD-C01",
+            "category": "CAT-PRACTICE",
+            "pieces": 1,
+            "unit_price": 1.0,
+            "amount": 1.0,
+            "handed_at": "2026-12-04T09:05:00+00:00",
+            "booked_at": "2026-12-04T10:00:10+00:00",
+            "funded_by": "agreement_balance",
+            "custody_ticket_id": "T-0001"
+          }
+        ],
+        "arrears": [
+          {
+            "arrear_id": "AR-00001",
+            "receipt_id": "RCP-C02-0001",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "application_id": "APP-OFFLINE",
+            "corner_id": "C02",
+            "order_id": "ORD-C02",
+            "category": "CAT-PRACTICE",
+            "pieces": 1,
+            "amount": 1.0,
+            "handed_at": "2026-12-04T09:20:00+00:00",
+            "recorded_at": "2026-12-04T10:00:10+00:00",
+            "reason": "insufficient_balance",
+            "detail": "agreement AGR-PUBLIC-WELFARE balance 0.0 < 1.0 (category CAT-PRACTICE price 1.0)"
+          }
+        ],
+        "quotas": [],
+        "totals": {
+          "booked_pieces": 1,
+          "booked_amount": 1.0,
+          "arrear_pieces": 1,
+          "arrear_amount": 1.0
+        },
+        "privacy": "no document body and no teller identity are included"
+      }
+    }
+  ],
+  "story": {
+    "category_matrix": {
+      "title": "一笔申请、两类试纸、各自成单：三种结算情形",
+      "case_1_both_orders_handed_over": {
+        "rows": [
+          {
+            "side": "A",
+            "corner_id": "CORNER-A",
+            "corner_name": "第一图书角",
+            "order_id": "ORD-A",
+            "receipt_id": "RCP-CORNER-A-0001",
+            "category": "CAT-A",
+            "pieces": 1,
+            "handed_at": "2026-12-04T10:28:00+00:00",
+            "shift": "上午班",
+            "teller_id_internal": "T-MATRIX-A",
+            "status": "booked",
+            "status_label": "已实付·已入账",
+            "settled_at": "2026-12-04T10:31:00+00:00",
+            "booking_id": "BK-00001",
+            "arrear_id": null,
+            "arrear_reason": null,
+            "arrear_detail": null
+          },
+          {
+            "side": "B",
+            "corner_id": "CORNER-B",
+            "corner_name": "第二图书角",
+            "order_id": "ORD-B",
+            "receipt_id": "RCP-CORNER-B-0001",
+            "category": "CAT-B",
+            "pieces": 1,
+            "handed_at": "2026-12-04T10:28:00+00:00",
+            "shift": "上午班",
+            "teller_id_internal": "T-MATRIX-B",
+            "status": "booked",
+            "status_label": "已实付·已入账",
+            "settled_at": "2026-12-04T10:31:00+00:00",
+            "booking_id": "BK-00002",
+            "arrear_id": null,
+            "arrear_reason": null,
+            "arrear_detail": null
+          }
+        ],
+        "early_sign_moments": {
+          "A": {
+            "ticket_id": "T-0001",
+            "delivered_at_sign": false,
+            "moment": {
+              "ticket_id": "T-0001",
+              "actually_delivered": false,
+              "who_received": {
+                "ticket_id": "T-0001",
+                "recipient": null,
+                "sheets": [],
+                "cell_ids": [],
+                "delivered_at": null,
+                "delivered": false,
+                "received_by": null,
+                "shift": null
+              },
+              "ledger_count": 0,
+              "cell": {
+                "cell_id": "CELL-CORNER-A-ORD-A-P1",
+                "owner": "CORNER-A",
+                "sheet_serial": "ORD-A-S1",
+                "locked": true,
+                "signed_to": "CORNER-A"
+              },
+              "cell_reusable": false
+            }
+          },
+          "B": {
+            "ticket_id": "T-0001",
+            "delivered_at_sign": false,
+            "moment": {
+              "ticket_id": "T-0001",
+              "actually_delivered": false,
+              "who_received": {
+                "ticket_id": "T-0001",
+                "recipient": null,
+                "sheets": [],
+                "cell_ids": [],
+                "delivered_at": null,
+                "delivered": false,
+                "received_by": null,
+                "shift": null
+              },
+              "ledger_count": 0,
+              "cell": {
+                "cell_id": "CELL-CORNER-B-ORD-B-P1",
+                "owner": "CORNER-B",
+                "sheet_serial": "ORD-B-S1",
+                "locked": true,
+                "signed_to": "CORNER-B"
+              },
+              "cell_reusable": false
+            }
+          }
+        },
+        "withdrawn": null,
+        "totals": {
+          "actually_delivered_pieces": 2,
+          "booked_pieces": 2,
+          "arrear_pieces": 0,
+          "booked_amount": 2.0,
+          "arrear_amount": 0.0,
+          "agreement_balance": 8.0
+        },
+        "application_usage": {
+          "app_id": "APP-CAT-MATRIX",
+          "lines": [
+            {
+              "order_id": "ORD-A",
+              "category": "CAT-A",
+              "pieces": 1,
+              "serials": [
+                "ORD-A-S1"
+              ]
+            },
+            {
+              "order_id": "ORD-B",
+              "category": "CAT-B",
+              "pieces": 1,
+              "serials": [
+                "ORD-B-S1"
+              ]
+            }
+          ],
+          "booked_pieces": 2,
+          "booked_amount": 2.0,
+          "arrear_pieces": 0,
+          "arrear_amount": 0.0,
+          "booking_ids": [
+            "BK-00001",
+            "BK-00002"
+          ],
+          "arrear_ids": []
+        },
+        "agreement_usage": {
+          "agreement_id": "AGR-MATRIX",
+          "funder": "公益印件资助方",
+          "active": true,
+          "budget": 10.0,
+          "balance": 8.0,
+          "used_amount": 2.0,
+          "booked_pieces": 2,
+          "booked_amount": 2.0,
+          "categories": [
+            {
+              "code": "CAT-A",
+              "name": "助学练习纸",
+              "unit_price": 1.0
+            },
+            {
+              "code": "CAT-B",
+              "name": "阅读推广纸",
+              "unit_price": 1.0
+            }
+          ],
+          "withdrawn_categories": [],
+          "bookable_from": "2026-12-04T08:00:00+00:00",
+          "bookable_to": "2026-12-04T18:00:00+00:00"
+        }
+      },
+      "second_application_after_usage": {
+        "app_id": "APP-SECOND-AFTER-USED",
+        "agreement_balance_now": 8.0,
+        "agreement_used_pieces": 2,
+        "agreement_used_amount": 2.0,
+        "new_application_sees_used_quota": true
+      },
+      "case_2_application_unchanged_only_one_out": {
+        "rows": [
+          {
+            "side": "A",
+            "corner_id": "CORNER-A",
+            "corner_name": "第一图书角",
+            "order_id": "ORD-A",
+            "receipt_id": "RCP-CORNER-A-0001",
+            "category": "CAT-A",
+            "pieces": 1,
+            "handed_at": "2026-12-04T10:28:00+00:00",
+            "shift": "上午班",
+            "teller_id_internal": "T-MATRIX-A",
+            "status": "booked",
+            "status_label": "已实付·已入账",
+            "settled_at": "2026-12-04T10:31:00+00:00",
+            "booking_id": "BK-00001",
+            "arrear_id": null,
+            "arrear_reason": null,
+            "arrear_detail": null
+          }
+        ],
+        "early_sign_moments": {
+          "A": {
+            "ticket_id": "T-0001",
+            "delivered_at_sign": false,
+            "moment": {
+              "ticket_id": "T-0001",
+              "actually_delivered": false,
+              "who_received": {
+                "ticket_id": "T-0001",
+                "recipient": null,
+                "sheets": [],
+                "cell_ids": [],
+                "delivered_at": null,
+                "delivered": false,
+                "received_by": null,
+                "shift": null
+              },
+              "ledger_count": 0,
+              "cell": {
+                "cell_id": "CELL-CORNER-A-ORD-A-P1",
+                "owner": "CORNER-A",
+                "sheet_serial": "ORD-A-S1",
+                "locked": true,
+                "signed_to": "CORNER-A"
+              },
+              "cell_reusable": false
+            }
+          },
+          "B": {
+            "ticket_id": "T-0001",
+            "delivered_at_sign": false,
+            "moment": {
+              "ticket_id": "T-0001",
+              "actually_delivered": false,
+              "who_received": {
+                "ticket_id": "T-0001",
+                "recipient": null,
+                "sheets": [],
+                "cell_ids": [],
+                "delivered_at": null,
+                "delivered": false,
+                "received_by": null,
+                "shift": null
+              },
+              "ledger_count": 0,
+              "cell": {
+                "cell_id": "CELL-CORNER-B-ORD-B-P1",
+                "owner": "CORNER-B",
+                "sheet_serial": "ORD-B-S1",
+                "locked": true,
+                "signed_to": "CORNER-B"
+              },
+              "cell_reusable": false
+            }
+          }
+        },
+        "withdrawn": null,
+        "totals": {
+          "actually_delivered_pieces": 1,
+          "booked_pieces": 1,
+          "arrear_pieces": 0,
+          "booked_amount": 1.0,
+          "arrear_amount": 0.0,
+          "agreement_balance": 9.0
+        },
+        "application_usage": {
+          "app_id": "APP-CAT-MATRIX",
+          "lines": [
+            {
+              "order_id": "ORD-A",
+              "category": "CAT-A",
+              "pieces": 1,
+              "serials": [
+                "ORD-A-S1"
+              ]
+            },
+            {
+              "order_id": "ORD-B",
+              "category": "CAT-B",
+              "pieces": 1,
+              "serials": [
+                "ORD-B-S1"
+              ]
+            }
+          ],
+          "booked_pieces": 1,
+          "booked_amount": 1.0,
+          "arrear_pieces": 0,
+          "arrear_amount": 0.0,
+          "booking_ids": [
+            "BK-00001"
+          ],
+          "arrear_ids": []
+        },
+        "agreement_usage": {
+          "agreement_id": "AGR-MATRIX",
+          "funder": "公益印件资助方",
+          "active": true,
+          "budget": 10.0,
+          "balance": 9.0,
+          "used_amount": 1.0,
+          "booked_pieces": 1,
+          "booked_amount": 1.0,
+          "categories": [
+            {
+              "code": "CAT-A",
+              "name": "助学练习纸",
+              "unit_price": 1.0
+            },
+            {
+              "code": "CAT-B",
+              "name": "阅读推广纸",
+              "unit_price": 1.0
+            }
+          ],
+          "withdrawn_categories": [],
+          "bookable_from": "2026-12-04T08:00:00+00:00",
+          "bookable_to": "2026-12-04T18:00:00+00:00"
+        }
+      },
+      "case_3_original_tickets_one_category_withdrawn": {
+        "rows": [
+          {
+            "side": "A",
+            "corner_id": "CORNER-A",
+            "corner_name": "第一图书角",
+            "order_id": "ORD-A",
+            "receipt_id": "RCP-CORNER-A-0001",
+            "category": "CAT-A",
+            "pieces": 1,
+            "handed_at": "2026-12-04T10:28:00+00:00",
+            "shift": "上午班",
+            "teller_id_internal": "T-MATRIX-A",
+            "status": "booked",
+            "status_label": "已实付·已入账",
+            "settled_at": "2026-12-04T10:31:00+00:00",
+            "booking_id": "BK-00001",
+            "arrear_id": null,
+            "arrear_reason": null,
+            "arrear_detail": null
+          },
+          {
+            "side": "B",
+            "corner_id": "CORNER-B",
+            "corner_name": "第二图书角",
+            "order_id": "ORD-B",
+            "receipt_id": "RCP-CORNER-B-0001",
+            "category": "CAT-B",
+            "pieces": 1,
+            "handed_at": "2026-12-04T10:28:00+00:00",
+            "shift": "上午班",
+            "teller_id_internal": "T-MATRIX-B",
+            "status": "arrears",
+            "status_label": "待结·欠结",
+            "settled_at": "2026-12-04T10:31:00+00:00",
+            "booking_id": null,
+            "arrear_id": "AR-00001",
+            "arrear_reason": "category_withdrawn",
+            "arrear_detail": "agreement AGR-MATRIX withdrew category CAT-B"
+          }
+        ],
+        "early_sign_moments": {
+          "A": {
+            "ticket_id": "T-0001",
+            "delivered_at_sign": false,
+            "moment": {
+              "ticket_id": "T-0001",
+              "actually_delivered": false,
+              "who_received": {
+                "ticket_id": "T-0001",
+                "recipient": null,
+                "sheets": [],
+                "cell_ids": [],
+                "delivered_at": null,
+                "delivered": false,
+                "received_by": null,
+                "shift": null
+              },
+              "ledger_count": 0,
+              "cell": {
+                "cell_id": "CELL-CORNER-A-ORD-A-P1",
+                "owner": "CORNER-A",
+                "sheet_serial": "ORD-A-S1",
+                "locked": true,
+                "signed_to": "CORNER-A"
+              },
+              "cell_reusable": false
+            }
+          },
+          "B": {
+            "ticket_id": "T-0001",
+            "delivered_at_sign": false,
+            "moment": {
+              "ticket_id": "T-0001",
+              "actually_delivered": false,
+              "who_received": {
+                "ticket_id": "T-0001",
+                "recipient": null,
+                "sheets": [],
+                "cell_ids": [],
+                "delivered_at": null,
+                "delivered": false,
+                "received_by": null,
+                "shift": null
+              },
+              "ledger_count": 0,
+              "cell": {
+                "cell_id": "CELL-CORNER-B-ORD-B-P1",
+                "owner": "CORNER-B",
+                "sheet_serial": "ORD-B-S1",
+                "locked": true,
+                "signed_to": "CORNER-B"
+              },
+              "cell_reusable": false
+            }
+          }
+        },
+        "withdrawn": {
+          "code": "CAT-B",
+          "name": "阅读推广纸",
+          "at": "2026-12-04T10:31:00+00:00"
+        },
+        "totals": {
+          "actually_delivered_pieces": 2,
+          "booked_pieces": 1,
+          "arrear_pieces": 1,
+          "booked_amount": 1.0,
+          "arrear_amount": 1.0,
+          "agreement_balance": 9.0
+        },
+        "application_usage": {
+          "app_id": "APP-CAT-MATRIX",
+          "lines": [
+            {
+              "order_id": "ORD-A",
+              "category": "CAT-A",
+              "pieces": 1,
+              "serials": [
+                "ORD-A-S1"
+              ]
+            },
+            {
+              "order_id": "ORD-B",
+              "category": "CAT-B",
+              "pieces": 1,
+              "serials": [
+                "ORD-B-S1"
+              ]
+            }
+          ],
+          "booked_pieces": 1,
+          "booked_amount": 1.0,
+          "arrear_pieces": 1,
+          "arrear_amount": 1.0,
+          "booking_ids": [
+            "BK-00001"
+          ],
+          "arrear_ids": [
+            "AR-00001"
+          ]
+        },
+        "agreement_usage": {
+          "agreement_id": "AGR-MATRIX",
+          "funder": "公益印件资助方",
+          "active": true,
+          "budget": 10.0,
+          "balance": 9.0,
+          "used_amount": 1.0,
+          "booked_pieces": 1,
+          "booked_amount": 1.0,
+          "categories": [
+            {
+              "code": "CAT-A",
+              "name": "助学练习纸",
+              "unit_price": 1.0
+            }
+          ],
+          "withdrawn_categories": [
+            {
+              "code": "CAT-B",
+              "name": "阅读推广纸",
+              "at": "2026-12-04T10:31:00+00:00"
+            }
+          ],
+          "bookable_from": "2026-12-04T08:00:00+00:00",
+          "bookable_to": "2026-12-04T18:00:00+00:00"
+        }
+      }
+    },
+    "offline_central_narrative": {
+      "kind": "offline_replay",
+      "mode": "central",
+      "generated_for": "verify_funding.py",
+      "inputs": {
+        "corners": [
+          {
+            "id": "C01",
+            "name": "晨光书角",
+            "pieces": 1
+          },
+          {
+            "id": "C02",
+            "name": "桥边书角",
+            "pieces": 1
+          }
+        ],
+        "funding": 1.0,
+        "price": 1.0,
+        "category": {
+          "code": "CAT-PRACTICE",
+          "name": "公益练习纸"
+        }
+      },
+      "network": {
+        "gate_events": [
+          {
+            "at": "2026-12-04T08:30:00+00:00",
+            "event": "network.disconnected"
+          },
+          {
+            "at": "2026-12-04T10:00:00+00:00",
+            "event": "network.connected"
+          }
+        ],
+        "outage_start": "2026-12-04T08:30:00+00:00",
+        "reconnect_at": "2026-12-04T10:00:00+00:00",
+        "connected_during_all_hand_overs": false
+      },
+      "timeline": [
+        {
+          "at": "2026-12-04T08:00:00+00:00",
+          "event": "shift.start / 联通，纸款池余 1 元（单价 1 元/份）"
+        },
+        {
+          "at": "2026-12-04T08:30:00+00:00",
+          "event": "网络中断半班；两柜转为离线接单/开回单"
+        },
+        {
+          "at": "2026-12-04T08:35:00+00:00",
+          "event": "晨光书角(C01) 断网接单 ORD-C01：1 份试纸入格"
+        },
+        {
+          "at": "2026-12-04T09:02:00+00:00",
+          "event": "晨光书角(C01) 暂签 T-0001（提前打条，delivered=False，台账=0）"
+        },
+        {
+          "at": "2026-12-04T09:05:00+00:00",
+          "event": "晨光书角(C01) 柜员 T-C01 收货确认、实交 1 份 -> 回单 RCP-C01-0001（pending）"
+        },
+        {
+          "at": "2026-12-04T08:40:00+00:00",
+          "event": "桥边书角(C02) 断网接单 ORD-C02：1 份试纸入格"
+        },
+        {
+          "at": "2026-12-04T09:17:00+00:00",
+          "event": "桥边书角(C02) 暂签 T-0001（提前打条，delivered=False，台账=0）"
+        },
+        {
+          "at": "2026-12-04T09:20:00+00:00",
+          "event": "桥边书角(C02) 柜员 T-C02 收货确认、实交 1 份 -> 回单 RCP-C02-0001（pending）"
+        },
+        {
+          "at": "2026-12-04T10:00:00+00:00",
+          "event": "恢复联通；凭回单续办结算"
+        },
+        {
+          "at": "2026-12-04T10:00:10+00:00",
+          "event": "会计口完成 2 张回单续办（mode=central）"
+        }
+      ],
+      "agreement": {
+        "agreement_id": "AGR-PUBLIC-WELFARE",
+        "funder": "公益印件资助方",
+        "active": true,
+        "budget": 1.0,
+        "balance": 0.0,
+        "used_amount": 1.0,
+        "booked_pieces": 1,
+        "booked_amount": 1.0,
+        "categories": [
+          {
+            "code": "CAT-PRACTICE",
+            "name": "公益练习纸",
+            "unit_price": 1.0
+          }
+        ],
+        "withdrawn_categories": [],
+        "bookable_from": "2026-12-04T08:00:00+00:00",
+        "bookable_to": "2026-12-04T18:00:00+00:00"
+      },
+      "allocations": [],
+      "quota_states": [],
+      "rows": [
+        {
+          "corner_id": "C01",
+          "corner_name": "晨光书角",
+          "order_id": "ORD-C01",
+          "receipt_id": "RCP-C01-0001",
+          "custody_ticket_id": "T-0001",
+          "category": "CAT-PRACTICE",
+          "pieces": 1,
+          "amount": 1.0,
+          "handed_at": "2026-12-04T09:05:00+00:00",
+          "shift": "断网半班",
+          "teller_id_internal": "T-C01",
+          "offline": true,
+          "offline_status": "pending",
+          "receipt_status": "booked",
+          "settlement_status": "booked",
+          "status_label": "已实付·已入账",
+          "settled_at": "2026-12-04T10:00:10+00:00",
+          "booking_id": "BK-00001",
+          "paid_at": "2026-12-04T10:00:10+00:00",
+          "funded_by": "agreement_balance",
+          "arrear_id": null,
+          "arrear_reason": null,
+          "arrear_detail": null
+        },
+        {
+          "corner_id": "C02",
+          "corner_name": "桥边书角",
+          "order_id": "ORD-C02",
+          "receipt_id": "RCP-C02-0001",
+          "custody_ticket_id": "T-0001",
+          "category": "CAT-PRACTICE",
+          "pieces": 1,
+          "amount": 1.0,
+          "handed_at": "2026-12-04T09:20:00+00:00",
+          "shift": "断网半班",
+          "teller_id_internal": "T-C02",
+          "offline": true,
+          "offline_status": "pending",
+          "receipt_status": "arrears",
+          "settlement_status": "arrears",
+          "status_label": "待结·欠结",
+          "settled_at": "2026-12-04T10:00:10+00:00",
+          "booking_id": null,
+          "paid_at": null,
+          "funded_by": null,
+          "arrear_id": "AR-00001",
+          "arrear_reason": "insufficient_balance",
+          "arrear_detail": "agreement AGR-PUBLIC-WELFARE balance 0.0 < 1.0 (category CAT-PRACTICE price 1.0)"
+        }
+      ],
+      "totals": {
+        "delivered_pieces": 2,
+        "delivered_amount": 2.0,
+        "booked_pieces": 1,
+        "booked_amount": 1.0,
+        "arrear_pieces": 1,
+        "arrear_amount": 1.0,
+        "agreement_balance_after": 0.0,
+        "agreement_used_amount": 1.0,
+        "quota_used_amount": 0.0,
+        "receipt_count": 2,
+        "read_counts": [
+          1,
+          1
+        ]
+      },
+      "checks": {
+        "outage_had_zero_accounting_records": true,
+        "idempotent_rerun_no_new_records": true,
+        "repeated_reads_only_bump_read_count": true,
+        "paid_serial_unique_across_bookings": true,
+        "paid_ticket_clawback_rejected": true,
+        "clawback_error": "serial ORD-C01-S1 was already paid under receipt RCP-C01-0001; paid tickets cannot be clawed back and reused for RCP-FORGED-CLAWBACK",
+        "privacy_no_teller_in_funding_query": true,
+        "privacy_no_sheet_serial_in_funding_query": true
+      },
+      "funder_query": {
+        "agreements": [
+          {
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "funder": "公益印件资助方",
+            "active": true,
+            "budget": 1.0,
+            "balance": 0.0,
+            "used_amount": 1.0,
+            "booked_pieces": 1,
+            "booked_amount": 1.0,
+            "categories": [
+              {
+                "code": "CAT-PRACTICE",
+                "name": "公益练习纸",
+                "unit_price": 1.0
+              }
+            ],
+            "withdrawn_categories": [],
+            "bookable_from": "2026-12-04T08:00:00+00:00",
+            "bookable_to": "2026-12-04T18:00:00+00:00"
+          }
+        ],
+        "bookings": [
+          {
+            "booking_id": "BK-00001",
+            "receipt_id": "RCP-C01-0001",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "application_id": "APP-OFFLINE",
+            "corner_id": "C01",
+            "order_id": "ORD-C01",
+            "category": "CAT-PRACTICE",
+            "pieces": 1,
+            "unit_price": 1.0,
+            "amount": 1.0,
+            "handed_at": "2026-12-04T09:05:00+00:00",
+            "booked_at": "2026-12-04T10:00:10+00:00",
+            "funded_by": "agreement_balance",
+            "custody_ticket_id": "T-0001"
+          }
+        ],
+        "arrears": [
+          {
+            "arrear_id": "AR-00001",
+            "receipt_id": "RCP-C02-0001",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "application_id": "APP-OFFLINE",
+            "corner_id": "C02",
+            "order_id": "ORD-C02",
+            "category": "CAT-PRACTICE",
+            "pieces": 1,
+            "amount": 1.0,
+            "handed_at": "2026-12-04T09:20:00+00:00",
+            "recorded_at": "2026-12-04T10:00:10+00:00",
+            "reason": "insufficient_balance",
+            "detail": "agreement AGR-PUBLIC-WELFARE balance 0.0 < 1.0 (category CAT-PRACTICE price 1.0)"
+          }
+        ],
+        "quotas": [],
+        "totals": {
+          "booked_pieces": 1,
+          "booked_amount": 1.0,
+          "arrear_pieces": 1,
+          "arrear_amount": 1.0
+        },
+        "privacy": "no document body and no teller identity are included"
+      }
+    },
+    "offline_prealloc_generous": {
+      "kind": "offline_replay",
+      "mode": "prealloc",
+      "generated_for": "verify_funding.py",
+      "inputs": {
+        "corners": [
+          {
+            "id": "C01",
+            "name": "晨光书角",
+            "pieces": 1
+          },
+          {
+            "id": "C02",
+            "name": "桥边书角",
+            "pieces": 1
+          }
+        ],
+        "funding": 2.0,
+        "price": 1.0,
+        "category": {
+          "code": "CAT-PRACTICE",
+          "name": "公益练习纸"
+        }
+      },
+      "network": {
+        "gate_events": [
+          {
+            "at": "2026-12-04T08:30:00+00:00",
+            "event": "network.disconnected"
+          },
+          {
+            "at": "2026-12-04T10:00:00+00:00",
+            "event": "network.connected"
+          }
+        ],
+        "outage_start": "2026-12-04T08:30:00+00:00",
+        "reconnect_at": "2026-12-04T10:00:00+00:00",
+        "connected_during_all_hand_overs": false
+      },
+      "timeline": [
+        {
+          "at": "2026-12-04T08:00:00+00:00",
+          "event": "shift.start / 联通，纸款池余 2 元（单价 1 元/份）"
+        },
+        {
+          "at": "2026-12-04T08:15:00+00:00",
+          "event": "柜面预拨 晨光书角(C01) 额度 1 元（1 份需求 1 元）"
+        },
+        {
+          "at": "2026-12-04T08:15:00+00:00",
+          "event": "柜面预拨 桥边书角(C02) 额度 1 元（1 份需求 1 元）"
+        },
+        {
+          "at": "2026-12-04T08:30:00+00:00",
+          "event": "网络中断半班；两柜转为离线接单/开回单"
+        },
+        {
+          "at": "2026-12-04T08:35:00+00:00",
+          "event": "晨光书角(C01) 断网接单 ORD-C01：1 份试纸入格"
+        },
+        {
+          "at": "2026-12-04T09:02:00+00:00",
+          "event": "晨光书角(C01) 暂签 T-0001（提前打条，delivered=False，台账=0）"
+        },
+        {
+          "at": "2026-12-04T09:05:00+00:00",
+          "event": "晨光书角(C01) 柜员 T-C01 收货确认、实交 1 份 -> 回单 RCP-C01-0001（prealloc_committed）"
+        },
+        {
+          "at": "2026-12-04T08:40:00+00:00",
+          "event": "桥边书角(C02) 断网接单 ORD-C02：1 份试纸入格"
+        },
+        {
+          "at": "2026-12-04T09:17:00+00:00",
+          "event": "桥边书角(C02) 暂签 T-0001（提前打条，delivered=False，台账=0）"
+        },
+        {
+          "at": "2026-12-04T09:20:00+00:00",
+          "event": "桥边书角(C02) 柜员 T-C02 收货确认、实交 1 份 -> 回单 RCP-C02-0001（prealloc_committed）"
+        },
+        {
+          "at": "2026-12-04T10:00:00+00:00",
+          "event": "恢复联通；凭回单续办结算"
+        },
+        {
+          "at": "2026-12-04T10:00:10+00:00",
+          "event": "会计口完成 2 张回单续办（mode=prealloc）"
+        }
+      ],
+      "agreement": {
+        "agreement_id": "AGR-PUBLIC-WELFARE",
+        "funder": "公益印件资助方",
+        "active": true,
+        "budget": 2.0,
+        "balance": 0.0,
+        "used_amount": 2.0,
+        "booked_pieces": 2,
+        "booked_amount": 2.0,
+        "categories": [
+          {
+            "code": "CAT-PRACTICE",
+            "name": "公益练习纸",
+            "unit_price": 1.0
+          }
+        ],
+        "withdrawn_categories": [],
+        "bookable_from": "2026-12-04T08:00:00+00:00",
+        "bookable_to": "2026-12-04T18:00:00+00:00"
+      },
+      "allocations": [
+        {
+          "quota_id": "QUOTA-0001",
+          "corner_id": "C01",
+          "agreement_id": "AGR-PUBLIC-WELFARE",
+          "reserved_amount": 1.0,
+          "reserved_pieces": 1,
+          "used_amount": 0.0,
+          "used_pieces": 0,
+          "remaining_amount": 1.0,
+          "granted_at": "2026-12-04T08:15:00+00:00"
+        },
+        {
+          "quota_id": "QUOTA-0002",
+          "corner_id": "C02",
+          "agreement_id": "AGR-PUBLIC-WELFARE",
+          "reserved_amount": 1.0,
+          "reserved_pieces": 1,
+          "used_amount": 0.0,
+          "used_pieces": 0,
+          "remaining_amount": 1.0,
+          "granted_at": "2026-12-04T08:15:00+00:00"
+        }
+      ],
+      "quota_states": [
+        {
+          "quota_id": "QUOTA-0001",
+          "corner_id": "C01",
+          "agreement_id": "AGR-PUBLIC-WELFARE",
+          "reserved_amount": 1.0,
+          "reserved_pieces": 1,
+          "used_amount": 1.0,
+          "used_pieces": 1,
+          "remaining_amount": 0.0,
+          "granted_at": "2026-12-04T08:15:00+00:00"
+        },
+        {
+          "quota_id": "QUOTA-0002",
+          "corner_id": "C02",
+          "agreement_id": "AGR-PUBLIC-WELFARE",
+          "reserved_amount": 1.0,
+          "reserved_pieces": 1,
+          "used_amount": 1.0,
+          "used_pieces": 1,
+          "remaining_amount": 0.0,
+          "granted_at": "2026-12-04T08:15:00+00:00"
+        }
+      ],
+      "rows": [
+        {
+          "corner_id": "C01",
+          "corner_name": "晨光书角",
+          "order_id": "ORD-C01",
+          "receipt_id": "RCP-C01-0001",
+          "custody_ticket_id": "T-0001",
+          "category": "CAT-PRACTICE",
+          "pieces": 1,
+          "amount": 1.0,
+          "handed_at": "2026-12-04T09:05:00+00:00",
+          "shift": "断网半班",
+          "teller_id_internal": "T-C01",
+          "offline": true,
+          "offline_status": "prealloc_committed",
+          "receipt_status": "booked",
+          "settlement_status": "booked",
+          "status_label": "已实付·已入账",
+          "settled_at": "2026-12-04T10:00:10+00:00",
+          "booking_id": "BK-00001",
+          "paid_at": "2026-12-04T10:00:10+00:00",
+          "funded_by": "preallocation",
+          "arrear_id": null,
+          "arrear_reason": null,
+          "arrear_detail": null
+        },
+        {
+          "corner_id": "C02",
+          "corner_name": "桥边书角",
+          "order_id": "ORD-C02",
+          "receipt_id": "RCP-C02-0001",
+          "custody_ticket_id": "T-0001",
+          "category": "CAT-PRACTICE",
+          "pieces": 1,
+          "amount": 1.0,
+          "handed_at": "2026-12-04T09:20:00+00:00",
+          "shift": "断网半班",
+          "teller_id_internal": "T-C02",
+          "offline": true,
+          "offline_status": "prealloc_committed",
+          "receipt_status": "booked",
+          "settlement_status": "booked",
+          "status_label": "已实付·已入账",
+          "settled_at": "2026-12-04T10:00:10+00:00",
+          "booking_id": "BK-00002",
+          "paid_at": "2026-12-04T10:00:10+00:00",
+          "funded_by": "preallocation",
+          "arrear_id": null,
+          "arrear_reason": null,
+          "arrear_detail": null
+        }
+      ],
+      "totals": {
+        "delivered_pieces": 2,
+        "delivered_amount": 2.0,
+        "booked_pieces": 2,
+        "booked_amount": 2.0,
+        "arrear_pieces": 0,
+        "arrear_amount": 0.0,
+        "agreement_balance_after": 0.0,
+        "agreement_used_amount": 2.0,
+        "quota_used_amount": 2.0,
+        "receipt_count": 2,
+        "read_counts": [
+          1,
+          1
+        ]
+      },
+      "checks": {
+        "outage_had_zero_accounting_records": true,
+        "idempotent_rerun_no_new_records": true,
+        "repeated_reads_only_bump_read_count": true,
+        "paid_serial_unique_across_bookings": true,
+        "paid_ticket_clawback_rejected": true,
+        "clawback_error": "serial ORD-C01-S1 was already paid under receipt RCP-C01-0001; paid tickets cannot be clawed back and reused for RCP-FORGED-CLAWBACK",
+        "privacy_no_teller_in_funding_query": true,
+        "privacy_no_sheet_serial_in_funding_query": true
+      },
+      "funder_query": {
+        "agreements": [
+          {
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "funder": "公益印件资助方",
+            "active": true,
+            "budget": 2.0,
+            "balance": 0.0,
+            "used_amount": 2.0,
+            "booked_pieces": 2,
+            "booked_amount": 2.0,
+            "categories": [
+              {
+                "code": "CAT-PRACTICE",
+                "name": "公益练习纸",
+                "unit_price": 1.0
+              }
+            ],
+            "withdrawn_categories": [],
+            "bookable_from": "2026-12-04T08:00:00+00:00",
+            "bookable_to": "2026-12-04T18:00:00+00:00"
+          }
+        ],
+        "bookings": [
+          {
+            "booking_id": "BK-00001",
+            "receipt_id": "RCP-C01-0001",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "application_id": "APP-OFFLINE",
+            "corner_id": "C01",
+            "order_id": "ORD-C01",
+            "category": "CAT-PRACTICE",
+            "pieces": 1,
+            "unit_price": 1.0,
+            "amount": 1.0,
+            "handed_at": "2026-12-04T09:05:00+00:00",
+            "booked_at": "2026-12-04T10:00:10+00:00",
+            "funded_by": "preallocation",
+            "custody_ticket_id": "T-0001"
+          },
+          {
+            "booking_id": "BK-00002",
+            "receipt_id": "RCP-C02-0001",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "application_id": "APP-OFFLINE",
+            "corner_id": "C02",
+            "order_id": "ORD-C02",
+            "category": "CAT-PRACTICE",
+            "pieces": 1,
+            "unit_price": 1.0,
+            "amount": 1.0,
+            "handed_at": "2026-12-04T09:20:00+00:00",
+            "booked_at": "2026-12-04T10:00:10+00:00",
+            "funded_by": "preallocation",
+            "custody_ticket_id": "T-0001"
+          }
+        ],
+        "arrears": [],
+        "quotas": [
+          {
+            "quota_id": "QUOTA-0001",
+            "corner_id": "C01",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "reserved_amount": 1.0,
+            "reserved_pieces": 1,
+            "used_amount": 1.0,
+            "used_pieces": 1,
+            "remaining_amount": 0.0,
+            "granted_at": "2026-12-04T08:15:00+00:00"
+          },
+          {
+            "quota_id": "QUOTA-0002",
+            "corner_id": "C02",
+            "agreement_id": "AGR-PUBLIC-WELFARE",
+            "reserved_amount": 1.0,
+            "reserved_pieces": 1,
+            "used_amount": 1.0,
+            "used_pieces": 1,
+            "remaining_amount": 0.0,
+            "granted_at": "2026-12-04T08:15:00+00:00"
+          }
+        ],
+        "totals": {
+          "booked_pieces": 2,
+          "booked_amount": 2.0,
+          "arrear_pieces": 0,
+          "arrear_amount": 0.0
+        },
+        "privacy": "no document body and no teller identity are included"
+      }
+    }
+  }
+}
