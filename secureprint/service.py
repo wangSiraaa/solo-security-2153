@@ -649,12 +649,23 @@ class ReleaseService:
     def prepare_release(
         self, recipient: str, *, present: bool = False
     ) -> ReleaseOutcome:
-        """Verify the whole set and sign a claim slip; deliver if in person.
+        """Verify the whole set and sign a claim slip.
 
         Signing a slip is *not* the same as handing paper over: a slip reserves
-        the sheets/cells for the recipient.  For a set that is not yet complete
-        this raises :class:`NotComplete`, so an early partial cannot be signed
-        away from the rest of the set.
+        the sheets/cells for the recipient.  This entry always stops after the
+        provisional sign; the explicit "submit delivery" usage is either
+        ``prepare_release(..., present=True)`` or a separate
+        :meth:`deliver` call (which re-validates the current physical state).
+
+        The ``in_person`` flag only decides whether a present recipient is
+        required at delivery time.  In particular an old order marked
+        ``in_person=False`` ("无须本人到柜", e.g. a book corner that may send
+        any teller of the day) must *not* be auto-handed-over by the sign
+        entry: the paper is only consumed once a real counter hand-over with
+        receipt confirmation happens.
+
+        For a set that is not yet complete this raises :class:`NotComplete`, so
+        an early partial cannot be signed away from the rest of the set.
         """
         rec = self._require_record(recipient)
         sheets = self._check_complete(recipient)
@@ -662,16 +673,27 @@ class ReleaseService:
             raise RecipientAbsent(
                 f"{recipient} must collect in person and is not present"
             )
-        return self._sign(rec, sheets, present=present)
+        outcome = self._sign(rec, sheets)
+        if present:
+            # Explicit submission of delivery: re-validate and hand over.
+            return self.deliver(outcome.ticket_id, present=True)
+        return outcome
 
     def sign_claim(self, recipient: str) -> ReleaseOutcome:
-        """Sign a claim slip without handing over (recipient not yet present)."""
+        """Sign a *provisional* claim slip (暂签) without handing paper over.
+
+        The slip may be printed ahead of the pickup ("签领条提前打出来"), but
+        calling this entry never performs a counter hand-over: the sheets stay
+        in their locked cells, the ledger stays empty and the paper cost is
+        therefore not yet used -- even for an ``in_person=False`` old order.
+        Use :meth:`deliver` once the actual 出柜 / receipt confirmation occurs.
+        """
         rec = self._require_record(recipient)
         sheets = self._check_complete(recipient)
-        return self._sign(rec, sheets, present=False)
+        return self._sign(rec, sheets)
 
     def _sign(
-        self, rec: CustodyRecord, sheets: Sequence[Sheet], *, present: bool
+        self, rec: CustodyRecord, sheets: Sequence[Sheet]
     ) -> ReleaseOutcome:
         signature = {s.serial: s.version for s in sheets}
         cell_ids = [self._cell_of(s.serial).cell_id for s in sheets]
@@ -716,9 +738,9 @@ class ReleaseService:
             ticket_id=ticket.ticket_id,
             recipient=rec.recipient,
         )
-        delivered = False
-        if not rec.must_collect_in_person or present:
-            delivered = self._hand_over(ticket)
+        # Signing only reserves the sheets/cells.  Delivery is a separate,
+        # explicit event performed by deliver()/prepare_release(present=True);
+        # it is never triggered here, regardless of the in_person flag.
         self.save()
         return ReleaseOutcome(
             ticket_id=ticket.ticket_id,
@@ -726,7 +748,7 @@ class ReleaseService:
             sheets=list(ticket.sheets),
             cell_ids=list(ticket.cell_ids),
             in_person=rec.must_collect_in_person,
-            delivered=delivered,
+            delivered=False,
         )
 
     # ===================================================================
