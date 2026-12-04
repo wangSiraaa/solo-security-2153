@@ -1,0 +1,5 @@
+[central] rows=4 totals={'delivered_pieces': 12, 'delivered_amount': 12.0, 'booked_pieces': 12, 'booked_amount': 12.0, 'arrear_pieces': 0, 'arrear_amount': 0.0, 'agreement_balance_after': 0.0, 'agreement_used_amount': 12.0, 'quota_used_amount': 0.0, 'receipt_count': 4, 'read_counts': [1, 1, 1, 1]}
+[prealloc] rows=4 totals={'delivered_pieces': 12, 'delivered_amount': 12.0, 'booked_pieces': 12, 'booked_amount': 12.0, 'arrear_pieces': 0, 'arrear_amount': 0.0, 'agreement_balance_after': 0.0, 'agreement_used_amount': 12.0, 'quota_used_amount': 12.0, 'receipt_count': 4, 'read_counts': [1, 1, 1, 1]}
+wrote /tmp/clean_custom.md
+wrote /tmp/clean_custom.json
+[verify] all invariant checks passed

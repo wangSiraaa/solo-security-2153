@@ -1,0 +1,7 @@
+[central] rows=2 totals={'delivered_pieces': 2, 'delivered_amount': 2.0, 'booked_pieces': 1, 'booked_amount': 1.0, 'arrear_pieces': 1, 'arrear_amount': 1.0, 'agreement_balance_after': 0.0, 'agreement_used_amount': 1.0, 'quota_used_amount': 0.0, 'receipt_count': 2, 'read_counts': [1, 1]}
+[story] matrix cases: c1 booked= 2 c2 booked= 1 c3 booked= 1 c3 arrear= 1
+wrote /tmp/sp-settlement-clean/reports/story_result.md
+wrote /tmp/sp-settlement-clean/reports/story_result.json
+wrote /tmp/sp-settlement-clean/reports/settlement_result.md
+wrote /tmp/sp-settlement-clean/reports/settlement_result.json
+[verify] all invariant checks passed

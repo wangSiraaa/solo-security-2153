@@ -1,0 +1,114 @@
+
+[probe] contract OK: 暂签未交付、格子被活单占用、台账 0 条；明确交货后才入账并释放格子。
+{
+  "scenario": "early-printed claim slip on a no-in-person old order",
+  "setup": {
+    "corner": "BOOKCORNER-A",
+    "order": "OLD-ORDER-1",
+    "serial": "TEST-SHEET-1",
+    "cell": "C1",
+    "order_in_person": false,
+    "action_under_test": "ReleaseService.sign_claim (existing 暂签入口)",
+    "counter_arrival_or_delivery_action": false
+  },
+  "moment_after_provisional_sign": {
+    "sign_claim_outcome": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "in_person": false,
+      "delivered": false
+    },
+    "question_1_actually_delivered": false,
+    "who_received": {
+      "ticket_id": "T-0001",
+      "recipient": null,
+      "sheets": [],
+      "cell_ids": [],
+      "delivered_at": null,
+      "delivered": false,
+      "received_by": null,
+      "shift": null
+    },
+    "question_3_ledger_count": 0,
+    "ledger_entries": [],
+    "cell_snapshot": {
+      "cell_id": "C1",
+      "owner": null,
+      "sheet_serial": "TEST-SHEET-1",
+      "locked": true,
+      "signed_to": "BOOKCORNER-A"
+    },
+    "sheet_status": "in_cell",
+    "free_cells": [],
+    "question_2_cell_reusable": false,
+    "ticket_snapshot": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "signature": {
+        "TEST-SHEET-1": 3
+      },
+      "created_at": "2026-12-04T10:18:30+00:00",
+      "valid": true,
+      "delivered": false,
+      "delivered_at": null,
+      "received_by": null,
+      "shift": null
+    },
+    "reuse_attempt_second_sign": {
+      "blocked": true,
+      "ok": false,
+      "error": "SameCellConflict: a sheet/cell in this set is already signed to BOOKCORNER-A under T-0001"
+    },
+    "question_2_reuse_blocked_by_live_slip": true
+  },
+  "explicit_delivery_phase": {
+    "deliver_outcome": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "in_person": false,
+      "delivered": true
+    },
+    "delivered": true,
+    "ledger_count_after_explicit_delivery": 1,
+    "cell_after_delivery": {
+      "cell_id": "C1",
+      "owner": null,
+      "sheet_serial": null,
+      "locked": true,
+      "signed_to": null
+    },
+    "cell_reusable_after_delivery": true,
+    "who_received": {
+      "ticket_id": "T-0001",
+      "recipient": "BOOKCORNER-A",
+      "sheets": [
+        "TEST-SHEET-1"
+      ],
+      "cell_ids": [
+        "C1"
+      ],
+      "delivered_at": "2026-12-04T10:18:30+00:00",
+      "delivered": true,
+      "received_by": null,
+      "shift": null
+    }
+  }
+}

@@ -1,0 +1,67 @@
+test_booking_debits_balance_and_records_usage (test_funding.AccountingWindowTests.test_booking_debits_balance_and_records_usage) ... ok
+test_funder_query_has_no_teller_or_serial_or_body (test_funding.AccountingWindowTests.test_funder_query_has_no_teller_or_serial_or_body) ... ok
+test_inactive_agreement_is_arrear (test_funding.AccountingWindowTests.test_inactive_agreement_is_arrear) ... ok
+test_insufficient_balance_produces_arrear_and_earlier_handover_wins_pool (test_funding.AccountingWindowTests.test_insufficient_balance_produces_arrear_and_earlier_handover_wins_pool) ... ok
+test_no_agreement_for_category_is_arrear (test_funding.AccountingWindowTests.test_no_agreement_for_category_is_arrear) ... ok
+test_outside_bookable_window_is_arrear (test_funding.AccountingWindowTests.test_outside_bookable_window_is_arrear) ... ok
+test_repeated_settle_is_idempotent_and_reading_changes_nothing (test_funding.AccountingWindowTests.test_repeated_settle_is_idempotent_and_reading_changes_nothing) ... ok
+test_same_serial_cannot_be_charged_by_second_ticket (test_funding.AccountingWindowTests.test_same_serial_cannot_be_charged_by_second_ticket) ... ok
+test_withdrawn_category_becomes_arrear_without_balance_debit (test_funding.AccountingWindowTests.test_withdrawn_category_becomes_arrear_without_balance_debit) ... ok
+test_three_cases_match_brief (test_funding.CategoryMatrixScenarioTests.test_three_cases_match_brief) ... ok
+test_handover_seals_receipt_with_category_shift_and_teller (test_funding.CounterHandoverChainTests.test_handover_seals_receipt_with_category_shift_and_teller) ... ok
+test_provisional_sign_creates_no_receipt_and_no_ledger (test_funding.CounterHandoverChainTests.test_provisional_sign_creates_no_receipt_and_no_ledger) ... ok
+test_receipt_outbox_is_durable_jsonl (test_funding.CounterHandoverChainTests.test_receipt_outbox_is_durable_jsonl) ... ok
+test_teller_and_shift_survive_sqlite_reopen (test_funding.CounterHandoverChainTests.test_teller_and_shift_survive_sqlite_reopen) ... ok
+test_voided_sheet_before_handover_contributes_nothing (test_funding.CounterHandoverChainTests.test_voided_sheet_before_handover_contributes_nothing) ... ok
+test_central_narrative_one_pool_copy_two_counters (test_funding.OfflineStoryTests.test_central_narrative_one_pool_copy_two_counters) ... ok
+test_full_story_assembles (test_funding.OfflineStoryTests.test_full_story_assembles) ... ok
+test_parameterized_new_corners_pieces_funding (test_funding.OfflineStoryTests.test_parameterized_new_corners_pieces_funding) ... ok
+test_prealloc_generous_both_counters_pay_offline_commit_then_reconcile (test_funding.OfflineStoryTests.test_prealloc_generous_both_counters_pay_offline_commit_then_reconcile) ... ok
+test_prealloc_scarce_funds_earlier_corner_gets_quota (test_funding.OfflineStoryTests.test_prealloc_scarce_funds_earlier_corner_gets_quota) ... ok
+test_cli_accepts_new_corners_pieces_funding_and_checks (test_funding.ReplayCliTests.test_cli_accepts_new_corners_pieces_funding_and_checks) ... /tmp/sp-settlement-clean/tests/test_funding.py:417: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp8919dqzt/result.json' mode='r' encoding='utf-8'>
+  payload = json.load(open(js, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/sp-settlement-clean/tests/test_funding.py:424: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp8919dqzt/result.md' mode='r' encoding='utf-8'>
+  text = open(md, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cli_story_writes_matrix_report (test_funding.ReplayCliTests.test_cli_story_writes_matrix_report) ... /tmp/sp-settlement-clean/tests/test_funding.py:441: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpqv92jj_z/story_result.json' mode='r' encoding='utf-8'>
+  story = json.load(open(story_js, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_early_sign_on_no_in_person_old_order_does_not_deliver (test_provisional_sign.ProvisionalSignSeparationTests.test_early_sign_on_no_in_person_old_order_does_not_deliver) ... ok
+test_explicit_delivery_is_the_only_consumption_moment (test_provisional_sign.ProvisionalSignSeparationTests.test_explicit_delivery_is_the_only_consumption_moment) ... ok
+test_live_provisional_slip_blocks_second_sign_and_cell_reuse (test_provisional_sign.ProvisionalSignSeparationTests.test_live_provisional_slip_blocks_second_sign_and_cell_reuse) ... ok
+test_prepare_release_present_still_delivers_in_one_call (test_provisional_sign.ProvisionalSignSeparationTests.test_prepare_release_present_still_delivers_in_one_call)
+The convenience entry keeps its explicit-delivery normal usage. ... ok
+test_prepare_release_without_present_only_signs (test_provisional_sign.ProvisionalSignSeparationTests.test_prepare_release_without_present_only_signs) ... ok
+test_revoked_early_slip_releases_cell_without_ledger (test_provisional_sign.ProvisionalSignSeparationTests.test_revoked_early_slip_releases_cell_without_ledger) ... ok
+test_jam_requires_clear_and_reprint_new_physical_sheet (test_release.CardJamReprintTests.test_jam_requires_clear_and_reprint_new_physical_sheet) ... ok
+test_two_page_job_only_complete_after_both_pages (test_release.CardJamReprintTests.test_two_page_job_only_complete_after_both_pages) ... ok
+test_live_slip_reserves_cell_and_blocks_reuse (test_release.DoubleSigningGuardTests.test_live_slip_reserves_cell_and_blocks_reuse) ... ok
+test_revoked_slip_frees_lease_for_release (test_release.DoubleSigningGuardTests.test_revoked_slip_frees_lease_for_release) ... ok
+test_same_sheet_cannot_be_in_two_live_slips (test_release.DoubleSigningGuardTests.test_same_sheet_cannot_be_in_two_live_slips) ... ok
+test_two_different_deliveries_never_share_a_sheet (test_release.DoubleSigningGuardTests.test_two_different_deliveries_never_share_a_sheet) ... ok
+test_late_ambiguous_back_under_old_work_order_invalidates_slip (test_release.LateReportInvalidationTests.test_late_ambiguous_back_under_old_work_order_invalidates_slip) ... ok
+test_old_slip_does_not_revive_after_new_slip (test_release.LateReportInvalidationTests.test_old_slip_does_not_revive_after_new_slip) ... ok
+test_restore_faces_then_tray_receipt_quarantines (test_release.LateReportInvalidationTests.test_restore_faces_then_tray_receipt_quarantines) ... ok
+test_submit_confront_clear_confirm_and_collect (test_release.OperatorStoryTests.test_submit_confront_clear_confirm_and_collect) ... ok
+test_reopen_answers_who_received_what_by_ticket (test_release.PersistenceTests.test_reopen_answers_who_received_what_by_ticket) ... ok
+test_reopen_preserves_pending_ticket_validity (test_release.PersistenceTests.test_reopen_preserves_pending_ticket_validity) ... ok
+test_back_face_could_be_someone_else_blocks_release (test_release.ReconstructionGatingTests.test_back_face_could_be_someone_else_blocks_release)
+Even if the back *might* carry 乙's content, 甲 may not get it. ... ok
+test_both_faces_confirmed_and_in_cell_can_release (test_release.ReconstructionGatingTests.test_both_faces_confirmed_and_in_cell_can_release) ... ok
+test_face_missing_treated_as_unknown (test_release.ReconstructionGatingTests.test_face_missing_treated_as_unknown) ... ok
+test_front_only_should_not_release (test_release.ReconstructionGatingTests.test_front_only_should_not_release) ... ok
+test_provably_foreign_sheet_refused (test_release.ReconstructionGatingTests.test_provably_foreign_sheet_refused) ... ok
+test_choose_does_not_mutate_live_state (test_release.TwoPickupScenarioTests.test_choose_does_not_mutate_live_state) ... ok
+test_exactly_one_free_cell (test_release.TwoPickupScenarioTests.test_exactly_one_free_cell) ... ok
+test_execute_produces_consistent_ledger (test_release.TwoPickupScenarioTests.test_execute_produces_consistent_ledger) ... ok
+test_risks_are_reported_for_each_order (test_release.TwoPickupScenarioTests.test_risks_are_reported_for_each_order) ... ok
+test_乙_reschedule_makes_jia_first_better (test_release.TwoPickupScenarioTests.test_乙_reschedule_makes_jia_first_better) ... ok
+test_甲_first_frees_two_cells_but_late_甲_strands_乙 (test_release.TwoPickupScenarioTests.test_甲_first_frees_two_cells_but_late_甲_strands_乙) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.093s
+
+OK
