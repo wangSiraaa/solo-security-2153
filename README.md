@@ -99,6 +99,7 @@ python3 scripts/probe_early_slip.py --check
 
 # 可重放资助验证：默认题面叙事（2 书角 × 1 份 × 池余 1 份，会计口统一结算）
 python3 scripts/verify_funding.py --story --check
+# 等价的根目录入口：python3 verify.py --story --check
 # 录入新的书角、件数、资助额，观察实际结果
 python3 scripts/verify_funding.py --corners 3 --pieces 2 --funding 10 --mode both
 python3 scripts/verify_funding.py --corners 晨光书角,桥边书角,社区书屋 \
