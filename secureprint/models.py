@@ -355,6 +355,11 @@ class ClaimSlip:
     valid: bool = True
     delivered: bool = False
     delivered_at: Optional[str] = None
+    # The teller who confirmed the actual hand-over (收货确认) and the shift in
+    # which it happened.  These are custody/交收 facts; funding-facing views
+    # deliberately omit the teller identity (see funding.HandoverReceipt).
+    received_by: Optional[str] = None
+    shift: Optional[str] = None
 
     def to_dict(self) -> dict:
         return {
@@ -367,6 +372,8 @@ class ClaimSlip:
             "valid": self.valid,
             "delivered": self.delivered,
             "delivered_at": self.delivered_at,
+            "received_by": self.received_by,
+            "shift": self.shift,
         }
 
     @classmethod
@@ -381,6 +388,8 @@ class ClaimSlip:
             valid=d.get("valid", True),
             delivered=d.get("delivered", False),
             delivered_at=d.get("delivered_at"),
+            received_by=d.get("received_by"),
+            shift=d.get("shift"),
         )
 
 
@@ -392,6 +401,8 @@ class LedgerEntry:
     cell_ids: List[str]
     delivered_at: str
     signature: Dict[str, int]
+    received_by: Optional[str] = None
+    shift: Optional[str] = None
 
     def to_dict(self) -> dict:
         return {
@@ -401,6 +412,8 @@ class LedgerEntry:
             "cell_ids": list(self.cell_ids),
             "delivered_at": self.delivered_at,
             "signature": dict(self.signature),
+            "received_by": self.received_by,
+            "shift": self.shift,
         }
 
     @classmethod
@@ -412,6 +425,8 @@ class LedgerEntry:
             cell_ids=list(d["cell_ids"]),
             delivered_at=d["delivered_at"],
             signature={k: int(v) for k, v in d["signature"].items()},
+            received_by=d.get("received_by"),
+            shift=d.get("shift"),
         )
 
 

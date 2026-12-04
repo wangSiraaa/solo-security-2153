@@ -647,7 +647,12 @@ class ReleaseService:
         self.save()
 
     def prepare_release(
-        self, recipient: str, *, present: bool = False
+        self,
+        recipient: str,
+        *,
+        present: bool = False,
+        received_by: Optional[str] = None,
+        shift: Optional[str] = None,
     ) -> ReleaseOutcome:
         """Verify the whole set and sign a claim slip.
 
@@ -656,6 +661,9 @@ class ReleaseService:
         provisional sign; the explicit "submit delivery" usage is either
         ``prepare_release(..., present=True)`` or a separate
         :meth:`deliver` call (which re-validates the current physical state).
+
+        ``received_by``/``shift`` record the teller's receipt confirmation and
+        the hand-over shift when the explicit delivery happens.
 
         The ``in_person`` flag only decides whether a present recipient is
         required at delivery time.  In particular an old order marked
@@ -676,7 +684,12 @@ class ReleaseService:
         outcome = self._sign(rec, sheets)
         if present:
             # Explicit submission of delivery: re-validate and hand over.
-            return self.deliver(outcome.ticket_id, present=True)
+            return self.deliver(
+                outcome.ticket_id,
+                present=True,
+                received_by=received_by,
+                shift=shift,
+            )
         return outcome
 
     def sign_claim(self, recipient: str) -> ReleaseOutcome:
@@ -773,7 +786,20 @@ class ReleaseService:
             return False
         return True
 
-    def deliver(self, ticket_id: str, *, present: bool = False) -> ReleaseOutcome:
+    def deliver(
+        self,
+        ticket_id: str,
+        *,
+        present: bool = False,
+        received_by: Optional[str] = None,
+        shift: Optional[str] = None,
+    ) -> ReleaseOutcome:
+        """Explicitly hand the slip's sheets over (the only delivery entry).
+
+        ``received_by`` is the teller who gives the receipt confirmation and
+        ``shift`` the hand-over shift; both are sealed into the ledger entry so
+        the 制版柜 can sign the funding receipt against a real hand-over.
+        """
         slip = self._tickets.get(ticket_id)
         if slip is None:
             raise ReceiptInvalid(f"no claim slip {ticket_id!r}")
@@ -798,7 +824,9 @@ class ReleaseService:
             )
         for s in sheets:
             self._check_sheet_for_release(s, slip.recipient)
-        delivered = self._hand_over(slip)
+        delivered = self._hand_over(
+            slip, received_by=received_by, shift=shift
+        )
         self.save()
         return ReleaseOutcome(
             ticket_id=slip.ticket_id,
@@ -809,7 +837,13 @@ class ReleaseService:
             delivered=delivered,
         )
 
-    def _hand_over(self, slip: ClaimSlip) -> bool:
+    def _hand_over(
+        self,
+        slip: ClaimSlip,
+        *,
+        received_by: Optional[str] = None,
+        shift: Optional[str] = None,
+    ) -> bool:
         if slip.delivered:
             return True
         for s in self._ticket_sheets(slip):
@@ -830,6 +864,8 @@ class ReleaseService:
                 cell.signed_to = None
         slip.delivered = True
         slip.delivered_at = self._clock()
+        slip.received_by = received_by
+        slip.shift = shift
         self._ledger.append(
             LedgerEntry(
                 ticket_id=slip.ticket_id,
@@ -838,13 +874,19 @@ class ReleaseService:
                 cell_ids=list(slip.cell_ids),
                 delivered_at=slip.delivered_at,
                 signature=dict(slip.signature),
+                received_by=received_by,
+                shift=shift,
             )
         )
         self._audit_event(
             "claim.delivered",
-            f"{slip.recipient} took {len(slip.sheets)} sheet(s) under {slip.ticket_id}",
+            f"{slip.recipient} took {len(slip.sheets)} sheet(s) under {slip.ticket_id}"
+            + (f" by {received_by}" if received_by else "")
+            + (f" ({shift})" if shift else ""),
             ticket_id=slip.ticket_id,
             recipient=slip.recipient,
+            received_by=received_by or "",
+            shift=shift or "",
         )
         return True
 
@@ -1059,6 +1101,8 @@ class ReleaseService:
                     "cell_ids": list(e.cell_ids),
                     "delivered_at": e.delivered_at,
                     "delivered": True,
+                    "received_by": e.received_by,
+                    "shift": e.shift,
                 }
         return {
             "ticket_id": ticket_id,
@@ -1067,6 +1111,8 @@ class ReleaseService:
             "cell_ids": [],
             "delivered_at": None,
             "delivered": False,
+            "received_by": None,
+            "shift": None,
         }
 
     def events_for(self, serial: str) -> List[dict]:
